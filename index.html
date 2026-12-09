@@ -2,13 +2,15 @@
 <html lang="zh">
 <head>
   <meta charset="UTF-8" />
-  <title>皮卡丘的音乐站 - Pikachu Music</title>
+  <title>safe_and__happy</title>
+<meta name="theme-color" content="#101318">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="safe_and__happy">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/sah.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./assets/sah-192.png">
   <meta name="referrer" content="no-referrer" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- 圆润可爱字体 -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <style>
     :root {
       --bg-dark: #02030a;
@@ -1225,6 +1227,7 @@
       }
     }
   </style>
+<link rel="stylesheet" href="./assets/sah.css">
 </head>
 <body>
   <canvas id="bg-canvas"></canvas>
@@ -1232,12 +1235,9 @@
   <div class="app">
     <header class="ripple-target">
       <div class="logo-area">
-        <div class="pikachu-box ripple-target">
-          <!-- 请放一张你喜欢的 pikachu.gif 到同目录 -->
-          <img src="pikachu.gif" alt="Pikachu" class="pikachu-img">
-        </div>
+        <img class="brand-icon" src="./assets/sah.svg" alt="" width="42" height="42">
         <div class="title-text">
-          <h1 data-i18n="appTitle">皮卡丘的音乐站</h1>
+          <h1 data-i18n="appTitle">safe_and__happy</h1>
           <p data-i18n="authorLabel">作者：Zhenchao Jin + GPT 5.1</p>
         </div>
       </div>
@@ -1249,11 +1249,11 @@
         <div class="shortcut-hint" data-i18n="shortcutHint">
           快捷键：Space 播放/暂停 · ←/→ 跳转 · ↑/↓ 音量 · N/P 切歌 · F 收藏 · L 切换歌词效果
         </div>
-        <button id="shortcut-toggle-btn" class="shortcut-toggle-btn ripple-target" title="快捷键说明">⌨️</button>
+        <button id="install-app" class="btn btn-secondary" hidden>安装 / Install</button><button id="shortcut-toggle-btn" class="shortcut-toggle-btn ripple-target" title="快捷键说明">⌨️</button>
       </div>
     </header>
 
-    <main class="layout">
+    <main class="layout" data-view="search">
       <!-- 左：搜索 -->
       <section class="panel search-panel ripple-target">
         <div class="panel-header">
@@ -1324,7 +1324,7 @@
             <span class="icon">🎧</span>
             <span data-i18n="playerTitle">正在播放</span>
           </div>
-          <span class="chip" data-i18n="playerSubtitle">歌词动态高亮 · 炫酷霓虹</span>
+          <span class="chip" data-i18n="playerSubtitle">同步歌词</span>
         </div>
 
         <div class="player-top">
@@ -1432,6 +1432,9 @@
       </section>
     </main>
 
+<div class="mobile-dock">
+<div class="mini-player"><div class="mini-progress"><span id="mini-progress"></span></div><button id="mini-open" class="mini-track" aria-label="打开播放器"><img id="mini-cover" src="./assets/sah.svg" alt=""><span><strong id="mini-title">未选择歌曲</strong><small id="mini-artist"></small></span></button><button id="mini-prev" aria-label="上一首">⏮</button><button id="mini-play" aria-label="播放或暂停">▶</button><button id="mini-next" aria-label="下一首">⏭</button></div>
+<nav class="mobile-nav" aria-label="导航"><button data-view="search" aria-pressed="true">搜索</button><button data-view="player" aria-pressed="false">播放</button><button data-view="favorites" aria-pressed="false">收藏</button><button data-view="playlists" aria-pressed="false">歌单</button></nav></div>
     <footer>
       <span data-i18n="footerText">本站仅作为学习演示，音乐版权归各平台与原作者所有。</span>
     </footer>
@@ -1448,7 +1451,7 @@
         <button id="playlist-close" class="modal-close-btn">×</button>
       </div>
       <p class="modal-desc" data-i18n="modalNewPlaylistDesc">给你的歌单取一个可爱的名字吧～</p>
-      <input id="playlist-name-input" type="text" placeholder="例如：通勤歌单 / 宝可梦歌单" />
+      <input id="playlist-name-input" type="text" placeholder="例如：通勤歌单 / 夜间歌单" />
       <div class="modal-actions">
         <button id="playlist-cancel-btn" class="btn btn-ghost ripple-target" data-i18n="modalCancel">取消</button>
         <button id="playlist-confirm-btn" class="btn btn-secondary ripple-target" data-i18n="modalConfirm">确定</button>
@@ -1467,7 +1470,7 @@
         <button id="shortcut-close" class="modal-close-btn">×</button>
       </div>
       <p class="modal-desc" data-i18n="shortcutPanelDesc">
-        使用键盘可以更加方便地控制皮卡丘的音乐站：
+        使用键盘可以更加方便地控制safe_and__happy：
       </p>
       <div class="shortcut-grid">
         <div class="shortcut-card">
@@ -1491,7 +1494,7 @@
           <div class="shortcut-key"><kbd>F</kbd></div>
         </div>
         <div class="shortcut-card">
-          <div class="shortcut-label" data-i18n="shortcutLyricsFX">切换歌词炫酷效果</div>
+          <div class="shortcut-label" data-i18n="shortcutLyricsFX">切换歌词样式</div>
           <div class="shortcut-key"><kbd>L</kbd></div>
         </div>
         <div class="shortcut-card">
@@ -1515,17 +1518,17 @@
   (function(){
     const translations = {
       zh: {
-        appTitle:"皮卡丘的音乐站",
+        appTitle:"safe_and__happy",
         authorLabel:"作者：Zhenchao Jin + GPT 5.1",
         shortcutHint:"快捷键：Space 播放/暂停 · ←/→ 跳转 · ↑/↓ 音量 · N/P 切歌 · F 收藏 · L 切换歌词效果",
         shortcutPanelTitle:"快捷键说明",
-        shortcutPanelDesc:"使用键盘可以更加方便地控制皮卡丘的音乐站：",
+        shortcutPanelDesc:"使用键盘可以更加方便地控制safe_and__happy：",
         shortcutPlayPause:"播放 / 暂停",
         shortcutSeek:"快退 / 快进 5 秒",
         shortcutVolume:"音量加 / 减",
         shortcutPrevNext:"上一首 / 下一首",
         shortcutFav:"收藏 / 取消收藏当前歌曲",
-        shortcutLyricsFX:"切换歌词炫酷效果",
+        shortcutLyricsFX:"切换歌词样式",
         shortcutMute:"静音 / 取消静音",
         shortcutFocusSearch:"聚焦搜索框",
         shortcutCloseModal:"提示：按 Esc 可以关闭弹窗。",
@@ -1540,7 +1543,7 @@
         searchStatusDone:"搜索完成。",
         searchStatusNoSource:"请至少选择一个音乐源。",
         playerTitle:"正在播放",
-        playerSubtitle:"歌词动态高亮 · 炫酷霓虹",
+        playerSubtitle:"同步歌词",
         coverHint:"搜索并播放一首歌吧！",
         playerStatusIdle:"空闲",
         playerStatusLoading:"加载音源中…",
@@ -1568,7 +1571,7 @@
         toastNeedKeyword:"请先输入搜索关键词。",
         toastSearchError:"搜索时发生了一点小错误，请稍后再试。",
         toastPlayError:"播放失败，请稍后再试。",
-        toastLyricStyleSwitched:"已切换歌词炫酷效果。",
+        toastLyricStyleSwitched:"已切换歌词样式。",
         toastDownloadNotReady:"当前歌曲还未加载完成，稍后再试。",
         toastPlaylistCreated:"歌单创建成功。",
         toastPlaylistDeleted:"歌单已删除。",
@@ -1596,11 +1599,11 @@
         modalCancel:"取消"
       },
       en: {
-        appTitle:"Pikachu Music Station",
+        appTitle:"safe_and__happy",
         authorLabel:"Author: Zhenchao Jin + GPT 5.1",
         shortcutHint:"Shortcuts: Space Play/Pause · ←/→ Seek · ↑/↓ Volume · N/P Track · F Fav · L Lyrics FX",
         shortcutPanelTitle:"Keyboard Shortcuts",
-        shortcutPanelDesc:"Control Pikachu Music Station more easily with your keyboard:",
+        shortcutPanelDesc:"Control safe_and__happy more easily with your keyboard:",
         shortcutPlayPause:"Play / Pause",
         shortcutSeek:"Seek backward / forward 5s",
         shortcutVolume:"Volume up / down",
@@ -1621,7 +1624,7 @@
         searchStatusDone:"Search completed.",
         searchStatusNoSource:"Please select at least one music source.",
         playerTitle:"Now Playing",
-        playerSubtitle:"Dynamic neon lyrics visualizer",
+        playerSubtitle:"Synced lyrics",
         coverHint:"Search and play a song!",
         playerStatusIdle:"Idle",
         playerStatusLoading:"Loading audio…",
@@ -1706,6 +1709,7 @@
 
     const dom = {};
     let audioLevel = 0;
+    let playRequest=0, playbackQueue=[], queueIndex=-1;
 
     function $(id){return document.getElementById(id);}
     function t(k){const lang=state.language;return (translations[lang]&&translations[lang][k])||translations.zh[k]||k;}
@@ -1754,8 +1758,8 @@
         ? '输入歌名 / 歌手，回车搜索…'
         : 'Type song / artist, press Enter…';
       dom.playlistNameInput.placeholder = lang==='zh'
-        ? '例如：通勤歌单 / 宝可梦歌单'
-        : 'e.g. Commute mix / Pokemon list';
+        ? '例如：通勤歌单 / 夜间歌单'
+        : 'e.g. Commute mix / Evening mix';
       if(dom.playlistSelect) renderPlaylistOptions();
       updatePlaylistInfoLabel();
     }
@@ -1881,7 +1885,7 @@
       const a=document.createElement('a');
       const date=new Date().toISOString().slice(0,10);
       a.href=url;
-      a.download='pikachu-music-playlists-'+date+'.json';
+      a.download='safe-and-happy-playlists-'+date+'.json';
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -2600,7 +2604,9 @@
         const div=document.createElement('div');
         div.className='lyrics-line';
         div.dataset.index=i;
-        div.textContent=ln.text;
+        div.textContent=ln.text;div.tabIndex=0;div.setAttribute('role','button');
+        div.addEventListener('click',()=>seekAudio(ln.time));
+        div.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();seekAudio(ln.time);}});
         wrap.appendChild(div);
       });
     }
@@ -2615,7 +2621,8 @@
           return time>=l.time-0.05 && time<nxt.time-0.05;
         });
       }
-      if(idx<0||idx===state.currentLyricIndex)return;
+      if(idx<0){state.currentLyricIndex=-1;dom.lyricsInner.querySelectorAll('.lyrics-line.active').forEach(el=>el.classList.remove('active'));return;}
+      if(idx===state.currentLyricIndex)return;
       state.currentLyricIndex=idx;
       const wrap=dom.lyricsInner;
       wrap.querySelectorAll('.lyrics-line.active').forEach(el=>el.classList.remove('active'));
@@ -2636,13 +2643,16 @@
     function updateMainFavButton(){
       const tr=state.currentTrack;
       const active=isFavorite(tr);
-      dom.favBtn.classList.toggle('btn-fav-active',active);
+      dom.favBtn.classList.toggle('btn-fav-active',active);dom.favBtn.setAttribute('aria-pressed',String(active));
     }
 
     async function playTrack(track,context){
       if(!track)return;
+      const request=++playRequest;
+      dom.audio.pause();dom.audio.removeAttribute('src');dom.audio.load();
       state.currentTrack=track;
       state.playContext=context||state.playContext;
+      syncMini();mediaMetadata(track);
 
       const applyUI=()=>{
         dom.trackTitle.textContent=track.title||'';
@@ -2689,16 +2699,19 @@
 
       try{
         await ensureTrackDetails(track);
-        applyUI();
+        if(request!==playRequest)return;
+        applyUI();syncMini();mediaMetadata(track);
         state.lyricLines = track.lrc ? parseLRC(track.lrc) : [];
         renderLyrics();
         if(!track.audioUrl){showToast(t('toastPlayError'));dom.playerStatus.textContent=t('playerStatusIdle');return;}
         dom.audio.src=track.audioUrl;
         await dom.audio.play();
+        if(request!==playRequest)return;
         state.isPlaying=true;
         dom.playBtn.textContent='⏸';
         dom.playerStatus.textContent=t('playerStatusPlaying');
       }catch(e){
+        if(request!==playRequest)return;
         console.error(e);
         showToast(t('toastPlayError'));
         dom.playerStatus.textContent=t('playerStatusIdle');
@@ -2740,33 +2753,17 @@
       if(index<0)index=list.length-1;
       if(index>=list.length)index=0;
       state.playContext={type,index,playlistId:plId||null};
-      playTrack(list[index],state.playContext);
+      playbackQueue=list.slice();queueIndex=index;
+      playTrack(playbackQueue[queueIndex],state.playContext);
     }
 
-    function playNext(direction){
-      const list=getActiveList(); if(!list.length)return;
-      let idx=state.playContext.index ?? -1;
-      if(idx<0||idx>=list.length)idx=0;
-
-      if(state.playMode==='single'){
-        dom.audio.currentTime=0;
-        dom.audio.play().catch(()=>{});
-        return;
-      }
-      if(state.playMode==='shuffle'){
-        if(list.length===1){
-          idx=0;
-        }else{
-          let newIdx;
-          do{ newIdx=Math.floor(Math.random()*list.length); }while(newIdx===idx);
-          idx=newIdx;
-        }
-      }else{
-        idx = (idx + (direction==='prev'?-1:1) + list.length) % list.length;
-      }
-      playFromList(state.playContext.type,idx,state.playContext.playlistId);
+    function playNext(direction,automatic=false){
+      const list=playbackQueue;if(!list.length)return;
+      if(automatic&&state.playMode==='single'){dom.audio.currentTime=0;dom.audio.play().catch(()=>{});return;}
+      if(state.playMode==='shuffle'&&list.length>1){let n;do{n=Math.floor(Math.random()*list.length);}while(n===queueIndex);queueIndex=n;}
+      else queueIndex=(queueIndex+(direction==='prev'?-1:1)+list.length)%list.length;
+      playTrack(list[queueIndex]);
     }
-
     function togglePlayPause(){
       if(!dom.audio.src)return;
       if(state.isPlaying)dom.audio.pause();
@@ -3202,7 +3199,7 @@
 
     function setPlaymodeUI(){
       document.querySelectorAll('.playmode-btn').forEach(btn=>{
-        btn.classList.toggle('active',btn.dataset.mode===state.playMode);
+        btn.classList.toggle('active',btn.dataset.mode===state.playMode);btn.setAttribute('aria-pressed',String(btn.dataset.mode===state.playMode));
       });
     }
 
@@ -3300,7 +3297,7 @@
       });
       dom.audio.addEventListener('ended',()=>{
         audioLevel = 0;
-        playNext('next');
+        playNext('next',true);
       });
 
       dom.progressWrapper.addEventListener('click',e=>{
@@ -3349,7 +3346,7 @@
 
       document.querySelectorAll('.playmode-btn').forEach(btn=>{
         btn.addEventListener('click',()=>{
-          state.playMode=btn.dataset.mode;
+          state.playMode=btn.dataset.mode;try{localStorage.setItem('sah-mode',state.playMode);}catch(e){}
           setPlaymodeUI();
           if(state.playMode==='list')showToast(t('toastPlaymodeList'));
           else if(state.playMode==='single')showToast(t('toastPlaymodeSingle'));
@@ -3394,15 +3391,40 @@
       });
     }
 
+    function seekAudio(time){const d=dom.audio.duration;if(Number.isFinite(d)&&Number.isFinite(time))dom.audio.currentTime=Math.max(0,Math.min(d,time));}
+    function syncMini(){
+      const tr=state.currentTrack,a=dom.audio;
+      $('mini-title').textContent=tr?.title||'未选择歌曲';$('mini-artist').textContent=tr?.artist||'';
+      const cover=tr?.cover||'./assets/sah.svg';if($('mini-cover').getAttribute('src')!==cover)$('mini-cover').src=cover;
+      $('mini-play').textContent=a.paused?'▶':'⏸';$('mini-play').setAttribute('aria-label',a.paused?'播放':'暂停');
+      $('mini-progress').style.width=(Number.isFinite(a.duration)&&a.duration>0?Math.min(100,100*a.currentTime/a.duration):0)+'%';
+    }
+    function mediaMetadata(tr){
+      if(!('mediaSession' in navigator)||typeof MediaMetadata==='undefined')return;
+      const artwork=[{src:new URL('./assets/sah-512.png',location.href).href,sizes:'512x512',type:'image/png'}];
+      try{if(tr?.cover){const u=new URL(tr.cover,location.href);if(u.protocol==='https:')artwork.unshift({src:u.href});}navigator.mediaSession.metadata=new MediaMetadata({title:tr?.title||'safe_and__happy',artist:tr?.artist||'',artwork});}catch(e){}
+    }
+    function setupMobile(){
+      const layout=document.querySelector('.layout');
+      function view(v){layout.dataset.view=['favorites','playlists'].includes(v)?'library':v;document.querySelectorAll('.mobile-nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===v)));if(['favorites','playlists'].includes(v))document.querySelector('.playlist-tab[data-tab="'+v+'"]').click();}
+      document.querySelectorAll('.mobile-nav button').forEach(b=>b.addEventListener('click',()=>view(b.dataset.view)));
+      $('mini-open').addEventListener('click',()=>view('player'));$('mini-prev').addEventListener('click',()=>playNext('prev'));$('mini-next').addEventListener('click',()=>playNext('next'));$('mini-play').addEventListener('click',togglePlayPause);
+      $('mini-cover').addEventListener('error',()=>{if($('mini-cover').getAttribute('src')!=='./assets/sah.svg')$('mini-cover').src='./assets/sah.svg';});
+      const update=()=>{syncMini();if(!('mediaSession' in navigator))return;try{const a=dom.audio,d=a.duration;navigator.mediaSession.playbackState=a.paused?'paused':'playing';if(Number.isFinite(d)&&d>0&&navigator.mediaSession.setPositionState)navigator.mediaSession.setPositionState({duration:d,position:Math.max(0,Math.min(d,a.currentTime)),playbackRate:a.playbackRate});}catch(e){}};
+      ['play','pause','ended','loadedmetadata','durationchange','timeupdate','emptied'].forEach(ev=>dom.audio.addEventListener(ev,update));
+      if('mediaSession' in navigator){const actions={play:()=>dom.audio.play().catch(()=>{}),pause:()=>dom.audio.pause(),previoustrack:()=>playNext('prev'),nexttrack:()=>playNext('next'),seekbackward:d=>seekAudio(dom.audio.currentTime-(d.seekOffset||10)),seekforward:d=>seekAudio(dom.audio.currentTime+(d.seekOffset||10)),seekto:d=>seekAudio(d.seekTime),stop:()=>dom.audio.pause()};Object.entries(actions).forEach(([name,fn])=>{try{navigator.mediaSession.setActionHandler(name,fn);}catch(e){}});}
+      let deferred;const install=$('install-app');window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;install.hidden=false;});install.addEventListener('click',async()=>{if(deferred){await deferred.prompt();deferred=null;install.hidden=true;}});window.addEventListener('appinstalled',()=>{install.hidden=true;});
+      if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('PWA:',e));
+      syncMini();
+    }
     // ===================== 初始化 =====================
 
     function init(){
       setupDOM();
       try{const lg=localStorage.getItem('pikachu-music-lang'); if(lg)state.language=lg;}catch(e){}
       loadLibraryFromStorage();
-      setupParticles();
-      setupRipple();
-      setupEvents();
+      try{const mode=localStorage.getItem('sah-mode');if(['list','single','shuffle'].includes(mode))state.playMode=mode;}catch(e){}
+      setupEvents();setupMobile();
       setLanguage(state.language);
       renderPlaylistOptions();
       renderPlaylistList();
